@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>talking vr robot</title>
+       <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  </head>
+<body>
+    <a-scene>
+
+  <!-- Camera -->
+  <a-entity camera position="0 1.6 4"></a-entity>
+
+  <!-- Ground -->
+  <a-plane rotation="-90 0 0" width="20" height="20" color="green"></a-plane>
+
+  <!-- Robot Body -->
+  <a-box position="0 1 0" height="2" width="1" depth="1" color="blue"></a-box>
+
+  <!-- Robot Head -->
+  <a-sphere position="0 2.5 0" radius="0.5" color="red"></a-sphere>
+
+  <!-- Text Display -->
+  <a-text id="robotText"
+          value="Click anywhere and ask me a question"
+          position="0 3 -2"
+          color="black"
+          align="center"
+          width="6">
+  </a-text>
+
+  <a-sky color="skyblue"></a-sky>
+
+</a-scene>
+
+<script>
+
+const robotText = document.querySelector("#robotText");
+
+// Speech Recognition Setup
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const recognition = new SpeechRecognition();
+recognition.lang = "en-US";
+
+// When user speaks
+recognition.onresult = function(event) {
+
+    const userQuestion = event.results[0][0].transcript.toLowerCase();
+    robotText.setAttribute("value", "You asked: " + userQuestion);
+
+    giveAnswer(userQuestion);
+};
+
+function giveAnswer(question) {
+
+    let answer = "";
+
+    if(question.includes("hello")) {
+        answer = "Hello Siva! Nice to meet you.";
+    }
+    else if(question.includes("your name")) {
+        answer = "I am your VR robot assistant.";
+    }
+    else if(question.includes("time")) {
+        answer = "Current time is " + new Date().toLocaleTimeString();
+    }
+    else if(question.includes("hackathon")) {
+        answer = "You will definitely win first prize!";
+    }
+    else {
+        answer = "Sorry, I don't know the answer yet.";
+    }
+
+    robotText.setAttribute("value", answer);
+
+    // Robot speaks answer
+    const speech = new SpeechSynthesisUtterance(answer);
+    speechSynthesis.speak(speech);
+}
+
+// Start listening when user clicks
+window.addEventListener("click", function() {
+    recognition.start();
+});
+
+</script>
+
+</body>
+</html>
+</body>
+</html>
